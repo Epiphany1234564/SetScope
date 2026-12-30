@@ -76,7 +76,7 @@ def analyse(s, profile):
             longest = max(obj["width"] or 0, obj["height"] or 0)
             check("T02" if obj["never_stream"] else "T01", key, longest, users)
         items.append(dict(kind=kind, target=key, count=n, actors=dict(sorted(users.items())), data=obj))
-    return dict(version=__version__, scene=s["scene"], scope=s["scope"], engine=s["engine"],
+    return dict(version=__version__, mode=s.get("mode", "unknown"), scene=s["scene"], scope=s["scope"], engine=s["engine"],
                 display=s.get("display", ""), profile=profile, totals=totals, warnings=warnings, findings=findings,
                 inventory=sorted(items, key=lambda x: (x["kind"], -x["count"], x["target"])),
                 actors=actors)
@@ -89,7 +89,7 @@ def audit(snapshot, profile=None, baseline=None):
     report.update(previous=None, gone=[], comparison_warnings=[])
     previous = {}
     if old:
-        for k in ("scene", "scope", "engine"):
+        for k in ("scene", "scope", "engine", "mode"):
             if old[k] != report[k]:
                 raise ValueError("Baseline mismatch: " + k)
         if report["scope"] == "selected" and old["actors"].keys() != report["actors"].keys():

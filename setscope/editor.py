@@ -28,7 +28,7 @@ def scan(selected=False, *, out=None, profile=None, baseline=None, open_browser=
         raise ValueError("Profile must be a JSON object")
     if out is None:
         folder = re.sub(r"[^\w.-]", "_", snap["scene"])[-72:]
-        history = base / (folder + "-" + snap["scope"])
+        history = base / (folder + "-" + snap["scope"] + "-" + snap["mode"])
         last = sorted(history.glob("*/snapshot.json")) if history.is_dir() else []
         if baseline is None and last:
             try:
@@ -41,7 +41,7 @@ def scan(selected=False, *, out=None, profile=None, baseline=None, open_browser=
     report = audit(snap, limits, read_json(baseline) if baseline else None)
     out = Path(out)
     out.mkdir(parents=True, exist_ok=False)
-    if "-run=pythonscript" not in ue.SystemLibrary.get_command_line().lower():
+    if snap["mode"] == "editor":
         report["session"] = uuid.uuid4().hex[:12]
     page = save(report, out)
     (out / "snapshot.json").write_text(dump(snap), encoding="utf-8")
@@ -56,7 +56,7 @@ def scan(selected=False, *, out=None, profile=None, baseline=None, open_browser=
 
 def pick(number, session):
     """Select affected actors from the latest in-memory report (1-based, original order)."""
-    if _latest is None or session != _latest["session"] or world_name() != _latest["scene"]:
+    if _latest is None or session != _latest.get("session") or not session or world_name() != _latest["scene"]:
         raise ValueError("Scan the current world first")
     if type(number) is not int or not 1 <= number <= len(_latest["findings"]):
         raise ValueError("Use a finding number from the latest editor report")

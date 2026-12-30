@@ -105,7 +105,7 @@ const actorText=Object.fromEntries(Object.entries(r.actors).map(([key,a])=>[key,
 const fields=['placed_triangles','placements','textures','movable_shadows'];
 function hero(){
  const s=r.totals;
- put('version','v'+r.version+'  /  UE '+r.engine);
+ put('version','v'+r.version+'  /  UE '+r.engine+'  /  '+r.mode);
  put('lang',t('中文','English'));put('print',t('Print','打印'));
  put('kicker',t('SCENE REVIEW','场景检查')+'   /   '+(r.scope==='loaded'?t('LOADED ACTORS','已加载范围'):t('SELECTION','选中范围')));
  put('scene',r.display||r.scene.split('/').pop());
@@ -130,8 +130,8 @@ function hero(){
  $('warnings').hidden=!warnings.length;
  put('warnings',t('Partial data. Review missing fields before comparing. ','数据不完整，请先核对缺失字段。')+warnings.join(' / '));
  put('method',t('Coverage and budgets','检查范围和预算'));
- put('limits',t('Includes loaded static mesh components and light components, including hidden actors. Excludes unloaded cells, skeletal meshes, landscape and runtime spawns. Texture links are candidate 2D assets from base materials and parameters. The map uses actor origins in cm, not instance transforms. Compare the same cells and data layers. A missing flag can also mean an unloaded or renamed object. Thresholds are exclusive.',
- '统计已加载的静态网格组件和灯光组件，含隐藏 Actor。未加载分区、骨骼网格、地形和运行时生成物不在范围内。纹理仅含基础材质和参数中的候选 2D 资源。位置取 Actor 原点，单位厘米，未逐个绘制实例。请比较相同分区和数据层。重命名和卸载也会使条目消失。超过阈值才触发。'));
+ put('limits',t('Includes loaded static meshes and lights, including hidden actors. Editor-only components are excluded. Excludes unloaded cells, skeletal meshes, landscape and runtime spawns. Texture links are candidate 2D assets from base materials and parameters. The map uses actor origins in cm, not instance transforms. Compare the same cells and data layers. A missing flag can also mean an unloaded or renamed object. Thresholds are exclusive.',
+ '统计已加载的静态网格组件和灯光组件，含隐藏 Actor。跳过仅编辑器组件。未加载分区、骨骼网格、地形和运行时生成物不在范围内。纹理仅含基础材质和参数中的候选 2D 资源。位置取 Actor 原点，单位厘米，未逐个绘制实例。请比较相同分区和数据层。重命名和卸载也会使条目消失。超过阈值才触发。'));
  put('budgets',r.scene+'\n'+JSON.stringify(r.profile,null,2));
  $('search').placeholder=t('Search assets, actors, folders or rules','搜索资源、Actor、文件夹或规则');
  $('search').setAttribute('aria-label',$('search').placeholder);$('filter').setAttribute('aria-label',t('Filter','筛选'));

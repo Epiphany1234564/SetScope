@@ -120,6 +120,10 @@ class Collector:
         for kind, target, read in [(ue.StaticMeshComponent, meshes, self.component),
                                    (ue.LightComponent, lights, self.light)]:
             for comp in obj.get_components_by_class(kind):
+                # Editor camera proxies are real mesh components in an interactive world.
+                # They disappear in commandlets and must not count as level geometry.
+                if comp.get_editor_property("is_editor_only"):
+                    continue
                 row = self.read(kind.__name__, comp, lambda: read(comp))
                 if row:
                     target.append(row)
@@ -140,7 +144,8 @@ class Collector:
             row = self.read("actor", actor, lambda: self.actor(actor))
             if row and (selected or row["meshes"] or row["lights"]):
                 rows.append(row)
-        return {"schema": 1, "scene": world_name(), "engine": ue.SystemLibrary.get_engine_version().split("-")[0],
+        mode = "commandlet" if "-run=pythonscript" in ue.SystemLibrary.get_command_line().lower() else "editor"
+        return {"schema": 1, "mode": mode, "scene": world_name(), "engine": ue.SystemLibrary.get_engine_version().split("-")[0],
                 "scope": "selected" if selected else "loaded", "actors": sorted(rows, key=lambda r: r["path"]),
                 "meshes": self.meshes, "materials": self.materials, "textures": self.textures,
                 "warnings": [f"{key} × {count} · {self.examples[key]}" for key, count in sorted(self.errors.items())]}

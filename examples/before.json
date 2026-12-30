@@ -1,5 +1,6 @@
 {
   "schema": 1,
+  "mode": "commandlet",
   "display": "Lantern Arcade",
   "scene": "/Temp/Untitled_0",
   "engine": "5.4.4",

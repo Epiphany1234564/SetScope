@@ -132,9 +132,15 @@ class Comparison(unittest.TestCase):
         self.assertEqual(exit_code(audit(AFTER), "review"), 0)
 
     def test_mismatch(self):
-        for k, v in (("scene", "different"), ("scope", "selected"), ("engine", "different")):
+        for k, v in (("scene", "different"), ("scope", "selected"), ("engine", "different"), ("mode", "editor")):
             with self.subTest(k=k), self.assertRaisesRegex(ValueError, k):
                 audit(BEFORE, baseline=dict(BEFORE, **{k: v}))
+
+    def test_legacy_capture_mode(self):
+        legacy = tiny()
+        self.assertEqual(audit(legacy)["mode"], "unknown")
+        with self.assertRaisesRegex(ValueError, "mode"):
+            audit(legacy, baseline=dict(legacy, mode="commandlet"))
 
     def test_selection_identity(self):
         s = dict(BEFORE, scope="selected")

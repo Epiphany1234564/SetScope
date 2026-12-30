@@ -18,6 +18,7 @@ def integer(value, minimum=0):
 def validate(s):
     require(type(s) is dict and type(s.get("schema")) is int and s["schema"] == 1, "schema must be 1")
     require(text(s.get("scene")) and text(s.get("engine")), "scene / engine")
+    require(s.get("mode", "unknown") in ("unknown", "editor", "commandlet"), "mode")
     require(isinstance(s.get("display", ""), str), "display")
     require(s.get("scope") in ("selected", "loaded"), "scope")
     require(isinstance(s.get("warnings"), list) and all(map(text, s["warnings"])), "warnings")

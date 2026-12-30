@@ -52,7 +52,12 @@ def build():
         light.set_attenuation_radius(1200)
         lights.append(light)
 
+    # A camera creates an editor-only visualization mesh in the full editor.
+    # It must leave the geometry inventory unchanged.
+    camera = system.spawn_actor_from_class(ue.CameraActor, ue.Vector(-1100, 0, 160))
+    camera.set_actor_label("SS_Camera")
     before = capture()
+    assert all(a["label"] != "SS_Camera" for a in before["actors"])
     # Illustrate a tradeoff, not an automatic optimization.
     for i, light in enumerate(lights):
         light.set_cast_shadows(i % 2 == 0)

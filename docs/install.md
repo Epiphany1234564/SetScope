@@ -20,19 +20,19 @@ ss.scan()
 ss.scan(selected=True)
 ```
 
-Under `<Project>/Saved/SetScope/<map>-loaded/<UTC>/` or `<map>-selected/<UTC>/`, open `index.html` manually if the browser does not launch. Keep `snapshot.json` for future comparisons, `report.json` for tool integration, and `findings.csv` for current findings. Each standard scan creates a new directory. Delete only historical runs you no longer need. Scans are synchronous, so start with a small selection on large maps.
+Under `<Project>/Saved/SetScope/<map>-loaded-<mode>/<UTC>/` or `<map>-selected-<mode>/<UTC>/`, open `index.html` manually if the browser does not launch. Keep `snapshot.json` for future comparisons, `report.json` for tool integration, and `findings.csv` for current findings. Each standard scan creates a new directory. Delete only historical runs you no longer need. Scans are synchronous, so start with a small selection on large maps.
 
 报告在工程 `Saved/SetScope` 下按地图、范围和 UTC 时间分目录保存。浏览器没有自动打开时，手动打开 `index.html`。保留快照做后续对比，表格导出只列本次触发项。大型关卡建议先选小范围试扫，过程中编辑器可能暂时等待。
 
 ## Budgets and history · 预算与历史
 
-Create `<Project>/Saved/SetScope/profile.json` for local overrides, for example `{"texture_side":4096,"slots":6}`. Other fields use built-in defaults. The latest snapshot in this map and scope folder is considered automatically. Mismatched map, engine version, scope or selected actor paths prevent comparison. In those cases automatic history starts a fresh report and logs why. An explicit incompatible baseline fails. Both snapshots are evaluated under the current profile. Keep streaming cells, data layers, engine configuration and capture mode consistent.
+Create `<Project>/Saved/SetScope/profile.json` for local overrides, for example `{"texture_side":4096,"slots":6}`. Other fields use built-in defaults. The latest snapshot in this map and scope folder is considered automatically. Mismatched map, engine version, capture mode, scope or selected actor paths prevent comparison. In those cases automatic history starts a fresh report and logs why. An explicit incompatible baseline fails. Both snapshots are evaluated under the current profile. Keep streaming cells, data layers, engine configuration and capture mode consistent.
 
-在上述文件中只填写需要覆盖的预算项。自动对比采用同地图、同范围目录中最新的快照，两侧用当前预算重算。引擎版本、地图、范围或选中 Actor 路径不一致时，自动历史会跳过并记录原因。手动指定不兼容基线会报错。请自行保持加载分区、数据层和采集模式一致。不同未保存地图可能共用临时路径。
+在上述文件中只填写需要覆盖的预算项。自动对比采用同地图、同范围目录中最新的快照，两侧用当前预算重算。引擎版本、地图、采集模式、范围或选中 Actor 路径不一致时，自动历史会跳过并记录原因。手动指定不兼容基线会报错。请自行保持加载分区、数据层和采集模式一致。不同未保存地图可能共用临时路径。
 
 ## Sample project
 
-`examples/Arcade/Arcade.uproject` is a blank, content-only project. The script builds 29 mesh actors and six movable lights, captures a baseline, changes six lantern meshes, narrows the lights and disables shadows on three. It uses transient materials, without saving a map or redistributing Epic assets. Close the sample before running these commands. Example PowerShell from the checkout root, using UE's bundled Python on Windows:
+`examples/Arcade/Arcade.uproject` is a blank, content-only project. The script builds 29 mesh actors, a camera and six movable lights, captures a baseline, changes six lantern meshes, narrows the lights and disables shadows on three. It uses transient materials, without saving a map or redistributing Epic assets. Close the sample before running these commands. Example PowerShell from the checkout root, using UE's bundled Python on Windows:
 
 示例工程打开时是空场景。请在仓库根目录运行下面的脚本，由引擎临时生成廊道、抓取前后快照并执行断言。执行前关闭已打开的示例工程，替换 UE 路径。第二条测试会启动完整编辑器，验证选中 Actor 并自动退出。
 
