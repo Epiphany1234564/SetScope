@@ -1,5 +1,9 @@
 # Installation and operation · 安装与运行
 
+**[Install the one-click Windows plugin · 安装一键扫描插件](plugin.md)** · [Artist trial · 美术试用](try-it.md)
+
+The steps below are for the optional source workflow. 下文仅供选择源码脚本或自动化运行的用户参考。
+
 ## Editor · 编辑器
 
 Use a trusted checkout. Keep `setscope/` (including `report.html`) beside `editor/`. Avoid copying the tool into a packaged game's content. In **Edit → Plugins**, enable **Python Editor Script Plugin** and **Editor Scripting Utilities**. Restart and open a saved level outside PIE. Load the relevant World Partition cells. Choose **Tools → Execute Python Script** and select `editor/scan.py` or `editor/selected.py`. UE menu labels vary. Alternatively, in the Output Log's **Cmd** input run the following, replacing the absolute path.

@@ -13,9 +13,9 @@ This is a proposed cadence for the first release cycle. It records intended work
 ## Release checklist
 
 - Confirm the version in `setscope/__init__.py`, update the changelog and keep any unsupported claims out of release notes.
-- Test offline fixtures from a fresh archive. Run the browser smoke test, commandlet and full-editor sample. Record exactly which combinations passed.
+- Test offline fixtures from a fresh archive. Run the browser smoke test, commandlet and full-editor sample. Install the packaged [plugin](plugin.md) in a clean project and check both actor selection and asset readback. Record exactly which combinations passed.
 - Examine `git diff --cached` and the exported file list. Exclude project snapshots, proprietary assets, generated config credentials, account details and local paths. Only synthetic or sample-derived data belongs here.
-- Tag the tested commit using `vMAJOR.MINOR.PATCH`. Mark early builds as GitHub prereleases. Attach a source ZIP, sample report and SHA-256 checksums. Re-download and validate them. Never move a released tag to hide a mistake.
+- Tag the tested commit using `vMAJOR.MINOR.PATCH`. Mark early builds as GitHub prereleases. Attach the plugin ZIP, a source ZIP, sample report and SHA-256 checksums. Re-download and validate them. Never move a released tag to hide a mistake.
 - For a regression, document the affected versions and the last known working build. Supply a narrow repair and add a test. For a security report use [the security policy](../SECURITY.md).
 
 ## Trial questions

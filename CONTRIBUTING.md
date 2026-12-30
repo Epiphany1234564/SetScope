@@ -5,7 +5,8 @@ English and Chinese are welcome. Try [Lantern Arcade](docs/install.md#sample-pro
 1. Fork the repository and make a focused branch. For new rules, discuss the metric, source API, unknown case and false positives first.
 2. Keep engine access out of the offline modules. Give a rule a stable ID, English and Chinese guidance, an explicit threshold and tests at and beyond its boundary. Record compatibility changes.
 3. Run the checks below from the root. Supply your own browser and editor paths. The first two commands need no installed packages. Run both engine modes when changing capture or selection.
-4. Open a PR that explains what you observed, what changed, what you tested and anything unverified. Submit only material you have the right to contribute under MIT. Review AI-assisted work and state how it was verified.
+4. For panel changes, [build and test the ZIP](docs/plugin.md) in a separate project. Include the engine version and report any skipped assertions. Confirm the plugin loads without manually enabling its dependencies.
+5. Open a PR that explains what you observed, what changed, what you tested and anything unverified. Submit only material you have the right to contribute under MIT. Review AI-assisted work and state how it was verified.
 
 ```sh
 python -m unittest discover -s tests -v

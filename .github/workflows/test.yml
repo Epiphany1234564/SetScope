@@ -20,7 +20,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python }}
-      - run: python -m compileall -q setscope editor tools examples
+      - run: python -m compileall -q setscope editor tools examples plugin
+      - run: python tools/package_plugin.py
       - run: python -m unittest discover -s tests -v
       - run: python -m setscope examples/after.json --baseline examples/before.json --profile profiles/arcade.json --out reports
       - name: Check sample config for generated credentials

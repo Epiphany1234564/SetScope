@@ -1,7 +1,6 @@
 {
   "schema": 1,
   "mode": "commandlet",
-  "display": "Lantern Arcade",
   "scene": "/Temp/Untitled_0",
   "engine": "5.4.4",
   "scope": "loaded",
@@ -771,8 +770,10 @@
     "/Engine/EngineMaterials/DefaultDiffuse.DefaultDiffuse": {
       "width": 1024,
       "height": 1024,
+      "size_source": "registry",
       "never_stream": false
     }
   },
-  "warnings": []
+  "warnings": [],
+  "display": "Lantern Arcade"
 }

@@ -9,7 +9,7 @@ DEFAULTS = {
 RULES = {
     "T01": ("texture_side", "review", "Large texture", "纹理尺寸偏大",
             "Check the closest shot and target mip. Try a per-platform cap on a copy, then inspect streaming.",
-            "在最近镜头查看所需 mip。在副本上尝试平台尺寸限制，再检查纹理流送。"),
+            "在最近镜头检查所需的纹理细节。在副本上尝试平台尺寸限制，再检查纹理流送。"),
     "T02": ("texture_side", "review", "Large texture · Never Stream", "大纹理禁用流送",
             "Check the texture group and virtual texturing first. Keep intentional exceptions such as UI.",
             "先核对纹理组与虚拟纹理设置，保留 UI 等有意禁用流送的资源。"),

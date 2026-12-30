@@ -1,5 +1,15 @@
 """Input contract. Reject dangling references and misleading zero substitutes."""
 import math
+import re
+
+
+def registered_size(value):
+    """Read UE Texture2D Dimensions tags. Reject malformed, 3D and placeholder entries."""
+    if isinstance(value, str):
+        match = re.fullmatch(r"\s*([1-9][0-9]{0,6})\s*[xX×]\s*([1-9][0-9]{0,6})\s*", value)
+        if match:
+            return tuple(map(int, match.groups()))
+    return None
 
 
 def require(ok, field):

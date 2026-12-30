@@ -124,8 +124,8 @@ function hero(){
  put('mesh',t('Mesh','网格'));put('light',t('Light','灯光'));put('clear',t('Clear','清除'));
  put('hint',t('Select a point to filter','点击位置筛选'));
  put('note',(r.previous?t('Δ vs baseline. ','数值变化相对基线。'):'')+
- t('Static estimates only. LOD0 may include Nanite fallback geometry. Texture links may include unused defaults or omit runtime samples. Verify in a target build.',
-   '静态估算。LOD0 可能包含 Nanite 回退几何体。纹理候选可能含未用的默认值，也可能遗漏运行时采样。请在目标平台实测。'));
+ t('Static estimates only. LOD0 may include Nanite fallback geometry. Texture dimensions prefer saved metadata. Links may include unused defaults or omit runtime samples. Verify in a target build.',
+   '静态估算。LOD0 可能包含 Nanite 回退几何体。纹理尺寸优先采用已保存的元数据。候选可能含未用的默认值，也可能遗漏运行时采样。请在目标平台实测。'));
  const warnings=[...r.warnings,...r.comparison_warnings.map(x=>'Baseline · '+x)];
  $('warnings').hidden=!warnings.length;
  put('warnings',t('Partial data. Review missing fields before comparing. ','数据不完整，请先核对缺失字段。')+warnings.join(' / '));

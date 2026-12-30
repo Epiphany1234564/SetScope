@@ -3,6 +3,8 @@ from collections import Counter
 
 import unreal as ue
 
+from .schema import registered_size
+
 
 def path(obj):
     return obj.get_path_name()
@@ -48,9 +50,23 @@ class Collector:
                 if n <= 0:
                     raise ValueError("unavailable dimensions")
                 return n
+            # In a freshly loaded rendered world, UE may return a temporary
+            # 32x32 texture until compilation finishes. Read persisted asset data first.
+            size = None
+            package, _, name = key.partition(".")
+            if name and not package.startswith("/Engine/Transient"):
+                registry = ue.AssetRegistryHelpers.get_asset_registry()
+                entries = self.read("texture registry", tex,
+                                    lambda: registry.get_assets_by_package_name(package))
+                for item in entries or ():
+                    if str(item.asset_name) == name:
+                        size = registered_size(self.read("texture metadata", tex,
+                                                         lambda: item.get_tag_value("Dimensions")))
+                        break
             self.textures[key] = {
-                "width": self.read("width", tex, lambda: dimension("x")),
-                "height": self.read("height", tex, lambda: dimension("y")),
+                "width": size[0] if size else self.read("width", tex, lambda: dimension("x")),
+                "height": size[1] if size else self.read("height", tex, lambda: dimension("y")),
+                "size_source": "registry" if size else "editor",
                 "never_stream": self.read("never_stream", tex, lambda: tex.get_editor_property("never_stream")),
             }
         return key
@@ -134,13 +150,15 @@ class Collector:
                 "meshes": sorted(meshes, key=lambda r: r["name"]),
                 "lights": sorted(lights, key=lambda r: r["name"])}
 
-    def capture(self, selected=False):
+    def capture(self, selected=False, progress=None):
         system = editor_actors()
         actors = system.get_selected_level_actors() if selected else system.get_all_level_actors()
         if selected and not actors:
             raise ValueError("Select actors first")
         rows = []
-        for actor in actors:
+        for index, actor in enumerate(actors):
+            if progress and index % 32 == 0:
+                progress(index, len(actors))
             row = self.read("actor", actor, lambda: self.actor(actor))
             if row and (selected or row["meshes"] or row["lights"]):
                 rows.append(row)
@@ -151,5 +169,5 @@ class Collector:
                 "warnings": [f"{key} × {count} · {self.examples[key]}" for key, count in sorted(self.errors.items())]}
 
 
-def capture(selected=False):
-    return Collector().capture(selected)
+def capture(selected=False, progress=None):
+    return Collector().capture(selected, progress)

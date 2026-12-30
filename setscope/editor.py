@@ -15,10 +15,10 @@ from .output import dump, read_json, save
 _latest = None
 
 
-def scan(selected=False, *, out=None, profile=None, baseline=None, open_browser=True):
+def scan(selected=False, *, out=None, profile=None, baseline=None, open_browser=True, progress=None):
     """Save one immutable run. Explicit baselines take precedence over auto-history."""
     global _latest
-    snap = capture(selected)
+    snap = capture(selected, progress)
     saved = Path(ue.Paths.convert_relative_path_to_full(ue.Paths.project_saved_dir()))
     base = saved / "SetScope"
     if profile is None and (base / "profile.json").is_file():
@@ -56,11 +56,29 @@ def scan(selected=False, *, out=None, profile=None, baseline=None, open_browser=
 
 def pick(number, session):
     """Select affected actors from the latest in-memory report (1-based, original order)."""
-    if _latest is None or session != _latest.get("session") or not session or world_name() != _latest["scene"]:
+    return select_row("findings", number, session)
+
+
+def latest():
+    """Return in-memory data, never rehydrate actionable controls from a disk report."""
+    return _latest
+
+
+def live_row(group, number, session):
+    if _latest is None or not session or session != _latest.get("session") or world_name() != _latest["scene"]:
         raise ValueError("Scan the current world first")
-    if type(number) is not int or not 1 <= number <= len(_latest["findings"]):
-        raise ValueError("Use a finding number from the latest editor report")
-    wanted = set(_latest["findings"][number - 1]["actors"])
+    if group not in ("findings", "inventory") or type(number) is not int or not 1 <= number <= len(_latest[group]):
+        raise ValueError("Use a row number from the latest editor report")
+    return _latest[group][number - 1]
+
+
+def select_row(group, number, session, owner=None):
+    row = live_row(group, number, session)
+    wanted = set(row["actors"])
+    if owner is not None:
+        if owner not in wanted:
+            raise ValueError("Actor does not belong to this result")
+        wanted = {owner}
     system = editor_actors()
     found = [a for a in system.get_all_level_actors() if a.get_path_name() in wanted]
     if not found or len(found) != len(wanted):

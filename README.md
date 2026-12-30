@@ -2,11 +2,21 @@
 
 [简体中文](README.zh-CN.md) · [Installation](docs/install.md) · [Rules and limits](docs/rules.md) · [Contributing](CONTRIBUTING.md)
 
-**Find the actors behind a scene budget warning.** Scan the loaded level or a selection, inspect the material slots behind a shared texture, and compare the next iteration with the same budgets. The Python scripts work inside the UE editor. Reports work offline in a browser.
+**Find the actors behind a scene budget warning.** Scan the loaded level or a selection, inspect the material slots behind a shared texture, and compare the next iteration with the same budgets. The bilingual editor panel lets artists select actors and find assets without typing commands.
+
+**[Download the Windows editor plugin ZIP · v0.2.0 preview](https://github.com/Epiphany1234564/SetScope/releases/download/v0.2.0/SetScope-UE5-Win64-0.2.0.zip)** · [Installation](docs/plugin.md) · [Try a five-minute task](docs/try-it.md) · [Report a result](https://github.com/Epiphany1234564/SetScope/issues/new?template=feedback.md)
+
+1. Close UE. Extract the ZIP into the project's `Plugins` folder. Check for `Plugins/SetScope/SetScope.uplugin`.
+2. Reopen a level. Click the **SetScope** magnifying glass in the level toolbar or **Tools → SetScope · Scan level**. For a smaller check use **Scan selection**.
+3. Choose a finding or open **Inventory**. **Find in Content Browser** highlights the asset. **Select actors** selects its users. Focus the viewport and press **F**. Double-click a single actor in the right column to isolate it.
+
+![SetScope in the editor, showing the actors that reference a shared texture](docs/panel.png)
+
+The Windows build uses the editor's embedded Python and Tk. No separate Python setup, compilation or console needed. The floating panel is attached to the editor. Use **Open HTML** for the full offline report, including comparisons and slot evidence.
 
 ![Lantern Arcade before and after comparison](docs/preview.png)
 
-## Try it in a minute
+## Optional offline demo from source
 
 Download and extract the [source](https://github.com/Epiphany1234564/SetScope/archive/refs/heads/main.zip), or clone this repository. From the extracted root, use Python 3.10+ with no dependencies.
 
@@ -18,7 +28,7 @@ Open `reports/arcade/index.html`. Expand **G03**. The example replaces six spher
 
 These are reproducible measurements of editor data. They cannot establish a frame-time improvement. The small demo uses deliberately low budgets.
 
-## Scan your own scene
+## Optional script workflow from source
 
 1. Enable **Python Editor Script Plugin** and **Editor Scripting Utilities** in your project. Restart the editor.
 2. Open a saved map. Load the cells and data layers you want included. Keep this checkout together, outside the project if preferred.
@@ -38,7 +48,7 @@ The scanner does not save or edit your assets. Only an explicit pick changes edi
 
 ## Verification and maintenance
 
-- Windows editor sample exercised on UE **5.4.4** and **5.8.4** with NullRHI, in both commandlet and full-editor script modes. Other engine versions and OS combinations need verification.
+- Windows UE **5.4.4** and **5.8.4** passed the packaged plugin test with D3D11, including Content Browser readback. The script sample also ran under NullRHI in commandlet and editor modes. Other engine versions and OS combinations need verification.
 - Run `python -m unittest discover -s tests -v` for offline tests. [Rebuild Lantern Arcade](docs/install.md#sample-project) locally using engine primitives. No engine content is bundled.
 - [Design and prior work](docs/design.md) · [Maintenance plan](docs/maintenance.md) · [Security](SECURITY.md) · [Changes](CHANGELOG.md)
 
