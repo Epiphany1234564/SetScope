@@ -1,0 +1,777 @@
+{
+  "schema": 1,
+  "display": "Lantern Arcade",
+  "scene": "/Temp/Untitled_0",
+  "engine": "5.4.4",
+  "scope": "loaded",
+  "actors": [
+    {
+      "path": "/Temp/Untitled_0.Untitled:PersistentLevel.PointLight_0",
+      "label": "SS_Key_0",
+      "folder": "",
+      "xyz": [
+        -750.0,
+        0.0,
+        225.0
+      ],
+      "meshes": [],
+      "lights": [
+        {
+          "name": "LightComponent0",
+          "kind": "PointLightComponent",
+          "mobility": "movable",
+          "shadows": true,
+          "active": true,
+          "radius": 650
+        }
+      ]
+    },
+    {
+      "path": "/Temp/Untitled_0.Untitled:PersistentLevel.PointLight_1",
+      "label": "SS_Key_1",
+      "folder": "",
+      "xyz": [
+        -450.0,
+        0.0,
+        225.0
+      ],
+      "meshes": [],
+      "lights": [
+        {
+          "name": "LightComponent0",
+          "kind": "PointLightComponent",
+          "mobility": "movable",
+          "shadows": false,
+          "active": true,
+          "radius": 650
+        }
+      ]
+    },
+    {
+      "path": "/Temp/Untitled_0.Untitled:PersistentLevel.PointLight_2",
+      "label": "SS_Key_2",
+      "folder": "",
+      "xyz": [
+        -150.0,
+        0.0,
+        225.0
+      ],
+      "meshes": [],
+      "lights": [
+        {
+          "name": "LightComponent0",
+          "kind": "PointLightComponent",
+          "mobility": "movable",
+          "shadows": true,
+          "active": true,
+          "radius": 650
+        }
+      ]
+    },
+    {
+      "path": "/Temp/Untitled_0.Untitled:PersistentLevel.PointLight_3",
+      "label": "SS_Key_3",
+      "folder": "",
+      "xyz": [
+        150.0,
+        0.0,
+        225.0
+      ],
+      "meshes": [],
+      "lights": [
+        {
+          "name": "LightComponent0",
+          "kind": "PointLightComponent",
+          "mobility": "movable",
+          "shadows": false,
+          "active": true,
+          "radius": 650
+        }
+      ]
+    },
+    {
+      "path": "/Temp/Untitled_0.Untitled:PersistentLevel.PointLight_4",
+      "label": "SS_Key_4",
+      "folder": "",
+      "xyz": [
+        450.0,
+        0.0,
+        225.0
+      ],
+      "meshes": [],
+      "lights": [
+        {
+          "name": "LightComponent0",
+          "kind": "PointLightComponent",
+          "mobility": "movable",
+          "shadows": true,
+          "active": true,
+          "radius": 650
+        }
+      ]
+    },
+    {
+      "path": "/Temp/Untitled_0.Untitled:PersistentLevel.PointLight_5",
+      "label": "SS_Key_5",
+      "folder": "",
+      "xyz": [
+        750.0,
+        0.0,
+        225.0
+      ],
+      "meshes": [],
+      "lights": [
+        {
+          "name": "LightComponent0",
+          "kind": "PointLightComponent",
+          "mobility": "movable",
+          "shadows": false,
+          "active": true,
+          "radius": 650
+        }
+      ]
+    },
+    {
+      "path": "/Temp/Untitled_0.Untitled:PersistentLevel.StaticMeshActor_0",
+      "label": "SS_Walkway",
+      "folder": "",
+      "xyz": [
+        0.0,
+        0.0,
+        -10.0
+      ],
+      "meshes": [
+        {
+          "asset": "/Engine/BasicShapes/Cube.Cube",
+          "count": 1,
+          "name": "StaticMeshComponent0",
+          "materials": [
+            "/Engine/Transient.MI_Tile"
+          ]
+        }
+      ],
+      "lights": []
+    },
+    {
+      "path": "/Temp/Untitled_0.Untitled:PersistentLevel.StaticMeshActor_1",
+      "label": "SS_Canopy_-220",
+      "folder": "",
+      "xyz": [
+        0.0,
+        -220.0,
+        360.0
+      ],
+      "meshes": [
+        {
+          "asset": "/Engine/BasicShapes/Cube.Cube",
+          "count": 1,
+          "name": "StaticMeshComponent0",
+          "materials": [
+            "/Engine/Transient.MI_Tile"
+          ]
+        }
+      ],
+      "lights": []
+    },
+    {
+      "path": "/Temp/Untitled_0.Untitled:PersistentLevel.StaticMeshActor_10",
+      "label": "SS_Column_220_0",
+      "folder": "",
+      "xyz": [
+        -900.0,
+        220.0,
+        175.0
+      ],
+      "meshes": [
+        {
+          "asset": "/Engine/BasicShapes/Cylinder.Cylinder",
+          "count": 1,
+          "name": "StaticMeshComponent0",
+          "materials": [
+            "/Engine/Transient.MI_Tile"
+          ]
+        }
+      ],
+      "lights": []
+    },
+    {
+      "path": "/Temp/Untitled_0.Untitled:PersistentLevel.StaticMeshActor_11",
+      "label": "SS_Column_220_1",
+      "folder": "",
+      "xyz": [
+        -600.0,
+        220.0,
+        175.0
+      ],
+      "meshes": [
+        {
+          "asset": "/Engine/BasicShapes/Cylinder.Cylinder",
+          "count": 1,
+          "name": "StaticMeshComponent0",
+          "materials": [
+            "/Engine/Transient.MI_Tile"
+          ]
+        }
+      ],
+      "lights": []
+    },
+    {
+      "path": "/Temp/Untitled_0.Untitled:PersistentLevel.StaticMeshActor_12",
+      "label": "SS_Column_220_2",
+      "folder": "",
+      "xyz": [
+        -300.0,
+        220.0,
+        175.0
+      ],
+      "meshes": [
+        {
+          "asset": "/Engine/BasicShapes/Cylinder.Cylinder",
+          "count": 1,
+          "name": "StaticMeshComponent0",
+          "materials": [
+            "/Engine/Transient.MI_Tile"
+          ]
+        }
+      ],
+      "lights": []
+    },
+    {
+      "path": "/Temp/Untitled_0.Untitled:PersistentLevel.StaticMeshActor_13",
+      "label": "SS_Column_220_3",
+      "folder": "",
+      "xyz": [
+        0.0,
+        220.0,
+        175.0
+      ],
+      "meshes": [
+        {
+          "asset": "/Engine/BasicShapes/Cylinder.Cylinder",
+          "count": 1,
+          "name": "StaticMeshComponent0",
+          "materials": [
+            "/Engine/Transient.MI_Tile"
+          ]
+        }
+      ],
+      "lights": []
+    },
+    {
+      "path": "/Temp/Untitled_0.Untitled:PersistentLevel.StaticMeshActor_14",
+      "label": "SS_Column_220_4",
+      "folder": "",
+      "xyz": [
+        300.0,
+        220.0,
+        175.0
+      ],
+      "meshes": [
+        {
+          "asset": "/Engine/BasicShapes/Cylinder.Cylinder",
+          "count": 1,
+          "name": "StaticMeshComponent0",
+          "materials": [
+            "/Engine/Transient.MI_Tile"
+          ]
+        }
+      ],
+      "lights": []
+    },
+    {
+      "path": "/Temp/Untitled_0.Untitled:PersistentLevel.StaticMeshActor_15",
+      "label": "SS_Column_220_5",
+      "folder": "",
+      "xyz": [
+        600.0,
+        220.0,
+        175.0
+      ],
+      "meshes": [
+        {
+          "asset": "/Engine/BasicShapes/Cylinder.Cylinder",
+          "count": 1,
+          "name": "StaticMeshComponent0",
+          "materials": [
+            "/Engine/Transient.MI_Tile"
+          ]
+        }
+      ],
+      "lights": []
+    },
+    {
+      "path": "/Temp/Untitled_0.Untitled:PersistentLevel.StaticMeshActor_16",
+      "label": "SS_Column_220_6",
+      "folder": "",
+      "xyz": [
+        900.0,
+        220.0,
+        175.0
+      ],
+      "meshes": [
+        {
+          "asset": "/Engine/BasicShapes/Cylinder.Cylinder",
+          "count": 1,
+          "name": "StaticMeshComponent0",
+          "materials": [
+            "/Engine/Transient.MI_Tile"
+          ]
+        }
+      ],
+      "lights": []
+    },
+    {
+      "path": "/Temp/Untitled_0.Untitled:PersistentLevel.StaticMeshActor_17",
+      "label": "SS_Lantern_-150_0",
+      "folder": "",
+      "xyz": [
+        -750.0,
+        -150.0,
+        285.0
+      ],
+      "meshes": [
+        {
+          "asset": "/Engine/BasicShapes/Sphere.Sphere",
+          "count": 1,
+          "name": "StaticMeshComponent0",
+          "materials": [
+            "/Engine/Transient.MI_Tile"
+          ]
+        }
+      ],
+      "lights": []
+    },
+    {
+      "path": "/Temp/Untitled_0.Untitled:PersistentLevel.StaticMeshActor_18",
+      "label": "SS_Lantern_150_0",
+      "folder": "",
+      "xyz": [
+        -750.0,
+        150.0,
+        285.0
+      ],
+      "meshes": [
+        {
+          "asset": "/Engine/BasicShapes/Cylinder.Cylinder",
+          "count": 1,
+          "name": "StaticMeshComponent0",
+          "materials": [
+            "/Engine/Transient.MI_Tile"
+          ]
+        }
+      ],
+      "lights": []
+    },
+    {
+      "path": "/Temp/Untitled_0.Untitled:PersistentLevel.StaticMeshActor_19",
+      "label": "SS_Lantern_-150_1",
+      "folder": "",
+      "xyz": [
+        -450.0,
+        -150.0,
+        285.0
+      ],
+      "meshes": [
+        {
+          "asset": "/Engine/BasicShapes/Sphere.Sphere",
+          "count": 1,
+          "name": "StaticMeshComponent0",
+          "materials": [
+            "/Engine/Transient.MI_Tile"
+          ]
+        }
+      ],
+      "lights": []
+    },
+    {
+      "path": "/Temp/Untitled_0.Untitled:PersistentLevel.StaticMeshActor_2",
+      "label": "SS_Column_-220_0",
+      "folder": "",
+      "xyz": [
+        -900.0,
+        -220.0,
+        175.0
+      ],
+      "meshes": [
+        {
+          "asset": "/Engine/BasicShapes/Cylinder.Cylinder",
+          "count": 1,
+          "name": "StaticMeshComponent0",
+          "materials": [
+            "/Engine/Transient.MI_Tile"
+          ]
+        }
+      ],
+      "lights": []
+    },
+    {
+      "path": "/Temp/Untitled_0.Untitled:PersistentLevel.StaticMeshActor_20",
+      "label": "SS_Lantern_150_1",
+      "folder": "",
+      "xyz": [
+        -450.0,
+        150.0,
+        285.0
+      ],
+      "meshes": [
+        {
+          "asset": "/Engine/BasicShapes/Cylinder.Cylinder",
+          "count": 1,
+          "name": "StaticMeshComponent0",
+          "materials": [
+            "/Engine/Transient.MI_Tile"
+          ]
+        }
+      ],
+      "lights": []
+    },
+    {
+      "path": "/Temp/Untitled_0.Untitled:PersistentLevel.StaticMeshActor_21",
+      "label": "SS_Lantern_-150_2",
+      "folder": "",
+      "xyz": [
+        -150.0,
+        -150.0,
+        285.0
+      ],
+      "meshes": [
+        {
+          "asset": "/Engine/BasicShapes/Sphere.Sphere",
+          "count": 1,
+          "name": "StaticMeshComponent0",
+          "materials": [
+            "/Engine/Transient.MI_Tile"
+          ]
+        }
+      ],
+      "lights": []
+    },
+    {
+      "path": "/Temp/Untitled_0.Untitled:PersistentLevel.StaticMeshActor_22",
+      "label": "SS_Lantern_150_2",
+      "folder": "",
+      "xyz": [
+        -150.0,
+        150.0,
+        285.0
+      ],
+      "meshes": [
+        {
+          "asset": "/Engine/BasicShapes/Cylinder.Cylinder",
+          "count": 1,
+          "name": "StaticMeshComponent0",
+          "materials": [
+            "/Engine/Transient.MI_Tile"
+          ]
+        }
+      ],
+      "lights": []
+    },
+    {
+      "path": "/Temp/Untitled_0.Untitled:PersistentLevel.StaticMeshActor_23",
+      "label": "SS_Lantern_-150_3",
+      "folder": "",
+      "xyz": [
+        150.0,
+        -150.0,
+        285.0
+      ],
+      "meshes": [
+        {
+          "asset": "/Engine/BasicShapes/Sphere.Sphere",
+          "count": 1,
+          "name": "StaticMeshComponent0",
+          "materials": [
+            "/Engine/Transient.MI_Tile"
+          ]
+        }
+      ],
+      "lights": []
+    },
+    {
+      "path": "/Temp/Untitled_0.Untitled:PersistentLevel.StaticMeshActor_24",
+      "label": "SS_Lantern_150_3",
+      "folder": "",
+      "xyz": [
+        150.0,
+        150.0,
+        285.0
+      ],
+      "meshes": [
+        {
+          "asset": "/Engine/BasicShapes/Cylinder.Cylinder",
+          "count": 1,
+          "name": "StaticMeshComponent0",
+          "materials": [
+            "/Engine/Transient.MI_Tile"
+          ]
+        }
+      ],
+      "lights": []
+    },
+    {
+      "path": "/Temp/Untitled_0.Untitled:PersistentLevel.StaticMeshActor_25",
+      "label": "SS_Lantern_-150_4",
+      "folder": "",
+      "xyz": [
+        450.0,
+        -150.0,
+        285.0
+      ],
+      "meshes": [
+        {
+          "asset": "/Engine/BasicShapes/Sphere.Sphere",
+          "count": 1,
+          "name": "StaticMeshComponent0",
+          "materials": [
+            "/Engine/Transient.MI_Tile"
+          ]
+        }
+      ],
+      "lights": []
+    },
+    {
+      "path": "/Temp/Untitled_0.Untitled:PersistentLevel.StaticMeshActor_26",
+      "label": "SS_Lantern_150_4",
+      "folder": "",
+      "xyz": [
+        450.0,
+        150.0,
+        285.0
+      ],
+      "meshes": [
+        {
+          "asset": "/Engine/BasicShapes/Cylinder.Cylinder",
+          "count": 1,
+          "name": "StaticMeshComponent0",
+          "materials": [
+            "/Engine/Transient.MI_Tile"
+          ]
+        }
+      ],
+      "lights": []
+    },
+    {
+      "path": "/Temp/Untitled_0.Untitled:PersistentLevel.StaticMeshActor_27",
+      "label": "SS_Lantern_-150_5",
+      "folder": "",
+      "xyz": [
+        750.0,
+        -150.0,
+        285.0
+      ],
+      "meshes": [
+        {
+          "asset": "/Engine/BasicShapes/Sphere.Sphere",
+          "count": 1,
+          "name": "StaticMeshComponent0",
+          "materials": [
+            "/Engine/Transient.MI_Tile"
+          ]
+        }
+      ],
+      "lights": []
+    },
+    {
+      "path": "/Temp/Untitled_0.Untitled:PersistentLevel.StaticMeshActor_28",
+      "label": "SS_Lantern_150_5",
+      "folder": "",
+      "xyz": [
+        750.0,
+        150.0,
+        285.0
+      ],
+      "meshes": [
+        {
+          "asset": "/Engine/BasicShapes/Cylinder.Cylinder",
+          "count": 1,
+          "name": "StaticMeshComponent0",
+          "materials": [
+            "/Engine/Transient.MI_Tile"
+          ]
+        }
+      ],
+      "lights": []
+    },
+    {
+      "path": "/Temp/Untitled_0.Untitled:PersistentLevel.StaticMeshActor_3",
+      "label": "SS_Column_-220_1",
+      "folder": "",
+      "xyz": [
+        -600.0,
+        -220.0,
+        175.0
+      ],
+      "meshes": [
+        {
+          "asset": "/Engine/BasicShapes/Cylinder.Cylinder",
+          "count": 1,
+          "name": "StaticMeshComponent0",
+          "materials": [
+            "/Engine/Transient.MI_Tile"
+          ]
+        }
+      ],
+      "lights": []
+    },
+    {
+      "path": "/Temp/Untitled_0.Untitled:PersistentLevel.StaticMeshActor_4",
+      "label": "SS_Column_-220_2",
+      "folder": "",
+      "xyz": [
+        -300.0,
+        -220.0,
+        175.0
+      ],
+      "meshes": [
+        {
+          "asset": "/Engine/BasicShapes/Cylinder.Cylinder",
+          "count": 1,
+          "name": "StaticMeshComponent0",
+          "materials": [
+            "/Engine/Transient.MI_Tile"
+          ]
+        }
+      ],
+      "lights": []
+    },
+    {
+      "path": "/Temp/Untitled_0.Untitled:PersistentLevel.StaticMeshActor_5",
+      "label": "SS_Column_-220_3",
+      "folder": "",
+      "xyz": [
+        0.0,
+        -220.0,
+        175.0
+      ],
+      "meshes": [
+        {
+          "asset": "/Engine/BasicShapes/Cylinder.Cylinder",
+          "count": 1,
+          "name": "StaticMeshComponent0",
+          "materials": [
+            "/Engine/Transient.MI_Tile"
+          ]
+        }
+      ],
+      "lights": []
+    },
+    {
+      "path": "/Temp/Untitled_0.Untitled:PersistentLevel.StaticMeshActor_6",
+      "label": "SS_Column_-220_4",
+      "folder": "",
+      "xyz": [
+        300.0,
+        -220.0,
+        175.0
+      ],
+      "meshes": [
+        {
+          "asset": "/Engine/BasicShapes/Cylinder.Cylinder",
+          "count": 1,
+          "name": "StaticMeshComponent0",
+          "materials": [
+            "/Engine/Transient.MI_Tile"
+          ]
+        }
+      ],
+      "lights": []
+    },
+    {
+      "path": "/Temp/Untitled_0.Untitled:PersistentLevel.StaticMeshActor_7",
+      "label": "SS_Column_-220_5",
+      "folder": "",
+      "xyz": [
+        600.0,
+        -220.0,
+        175.0
+      ],
+      "meshes": [
+        {
+          "asset": "/Engine/BasicShapes/Cylinder.Cylinder",
+          "count": 1,
+          "name": "StaticMeshComponent0",
+          "materials": [
+            "/Engine/Transient.MI_Tile"
+          ]
+        }
+      ],
+      "lights": []
+    },
+    {
+      "path": "/Temp/Untitled_0.Untitled:PersistentLevel.StaticMeshActor_8",
+      "label": "SS_Column_-220_6",
+      "folder": "",
+      "xyz": [
+        900.0,
+        -220.0,
+        175.0
+      ],
+      "meshes": [
+        {
+          "asset": "/Engine/BasicShapes/Cylinder.Cylinder",
+          "count": 1,
+          "name": "StaticMeshComponent0",
+          "materials": [
+            "/Engine/Transient.MI_Tile"
+          ]
+        }
+      ],
+      "lights": []
+    },
+    {
+      "path": "/Temp/Untitled_0.Untitled:PersistentLevel.StaticMeshActor_9",
+      "label": "SS_Canopy_220",
+      "folder": "",
+      "xyz": [
+        0.0,
+        220.0,
+        360.0
+      ],
+      "meshes": [
+        {
+          "asset": "/Engine/BasicShapes/Cube.Cube",
+          "count": 1,
+          "name": "StaticMeshComponent0",
+          "materials": [
+            "/Engine/Transient.MI_Tile"
+          ]
+        }
+      ],
+      "lights": []
+    }
+  ],
+  "meshes": {
+    "/Engine/BasicShapes/Cube.Cube": {
+      "triangles": 48,
+      "lods": 1,
+      "nanite": false
+    },
+    "/Engine/BasicShapes/Cylinder.Cylinder": {
+      "triangles": 512,
+      "lods": 1,
+      "nanite": false
+    },
+    "/Engine/BasicShapes/Sphere.Sphere": {
+      "triangles": 960,
+      "lods": 1,
+      "nanite": false
+    }
+  },
+  "materials": {
+    "/Engine/Transient.MI_Tile": {
+      "blend": "opaque",
+      "textures": [
+        "/Engine/EngineMaterials/DefaultDiffuse.DefaultDiffuse"
+      ]
+    }
+  },
+  "textures": {
+    "/Engine/EngineMaterials/DefaultDiffuse.DefaultDiffuse": {
+      "width": 1024,
+      "height": 1024,
+      "never_stream": false
+    }
+  },
+  "warnings": []
+}

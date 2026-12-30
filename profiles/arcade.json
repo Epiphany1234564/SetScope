@@ -1,0 +1,10 @@
+{
+  "texture_side": 512,
+  "slots": 2,
+  "triangles": 800,
+  "single_lod": 750,
+  "placed_triangles": 6000,
+  "shadow_radius_cm": 850,
+  "movable_shadows": 3,
+  "translucent_placements": 8
+}
